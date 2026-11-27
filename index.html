@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Арт-бар «Точка» × Global Team Partners — Партнёрский хаб и оффер сотрудничества (0 ₽ / Бартер)</title>
+  <meta name="description" content="Исследование истории и конкурентов бара «Точка» (Пятигорск), стратегия роста без вложений (бартер и revenue-share), интерактивное демо Telegram Mini App и конструктор партнёрского соглашения." />
+  <meta property="og:title" content="Арт-бар «Точка» × Global Team Partners — Оффер о сотрудничестве без вложений" />
+  <meta property="og:description" content="Аудит бара «Точка» (Коста Хетагурова, 23), карта 11 конкурентов Пятигорска, 4 модели бартерного партнёрства (0 ₽ из кассы) и готовое соглашение." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --basalt: #121110;
+      --limestone: #1B1917;
+      --obsidian: #24211E;
+      --parchment: #F2ECE1;
+      --ash: #9E9689;
+      --campari: #E84A27;
+      --campari-soft: rgba(232, 74, 39, 0.14);
+      --absinthe: #7EE081;
+      --absinthe-soft: rgba(126, 224, 129, 0.12);
+      --amber: #E5A93C;
+      --amber-soft: rgba(229, 169, 60, 0.13);
+      --line: rgba(242, 236, 225, 0.12);
+      --line-strong: rgba(232, 74, 39, 0.45);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--basalt);
+      background-image:
+        radial-gradient(ellipse 65% 40% at 8% 0%, rgba(232, 74, 39, 0.11), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 95% 18%, rgba(126, 224, 129, 0.06), transparent 70%);
+      color: var(--parchment);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+
+    a { color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--campari); outline-offset: 2px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(18, 17, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--campari);
+      color: var(--basalt);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(232, 74, 39, 0.16);
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ash);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ash);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover {
+      color: var(--parchment);
+      background: rgba(242, 236, 225, 0.06);
+    }
+    .top-ctas {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--limestone);
+      color: var(--parchment);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .btn:hover { border-color: var(--parchment); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--campari);
+      border-color: var(--campari);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #d53f1e;
+      border-color: #d53f1e;
+    }
+    .btn-green {
+      background: var(--absinthe);
+      border-color: var(--absinthe);
+      color: #0e170f;
+    }
+    .btn-green:hover {
+      background: #69cf6d;
+      border-color: #69cf6d;
+    }
+
+    /* Layout Container */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding-top: 56px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      max-width: 720px;
+    }
+    .sec-lead {
+      font-size: 0.96rem;
+      color: var(--ash);
+      max-width: 68ch;
+      margin-top: 8px;
+    }
+    .sec-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ash);
+      background: var(--limestone);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 34px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .hero-copy {
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--absinthe);
+      background: var(--absinthe-soft);
+      border: 1px solid rgba(126, 224, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: #D7CFC2;
+      max-width: 62ch;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .fact-item {
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .fact-k { font-size: 0.76rem; color: var(--ash); }
+    .fact-v { font-size: 0.92rem; font-weight: 700; margin-top: 2px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* 7-Day Matrix (Signature Visual Element) */
+    .matrix-card {
+      background: var(--limestone);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .matrix-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .matrix-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .matrix-sub {
+      font-size: 0.84rem;
+      color: var(--ash);
+      margin-top: 4px;
+    }
+    .week-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .day-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--obsidian);
+      font-size: 0.84rem;
+    }
+    .day-row.idle {
+      border-style: dashed;
+      border-color: rgba(232, 74, 39, 0.35);
+      background: rgba(232, 74, 39, 0.05);
+    }
+    .day-row.peak {
+      border-color: rgba(126, 224, 129, 0.45);
+      background: rgba(126, 224, 129, 0.08);
+    }
+    .day-code {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .day-note { color: #D7CFC2; }
+    .day-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-idle { background: var(--campari-soft); color: #FF957D; }
+    .pill-peak { background: var(--absinthe-soft); color: var(--absinthe); }
+    .matrix-foot {
+      font-size: 0.83rem;
+      color: var(--ash);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .matrix-foot strong { color: var(--parchment); }
+
+    /* Timeline & Audit */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 2px solid var(--campari);
+      padding-left: 16px;
+      margin-left: 4px;
+    }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--campari);
+    }
+    .tl-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--campari);
+    }
+    .tl-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+    .tl-desc {
+      font-size: 0.88rem;
+      color: #D7CFC2;
+      margin-top: 3px;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .audit-box {
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+    .audit-box.strength { border-left: 3px solid var(--absinthe); }
+    .audit-box.gap { border-left: 3px solid var(--campari); }
+    .audit-box h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+    .audit-box p { font-size: 0.86rem; color: #D7CFC2; }
+
+    /* Competitor Controls & Table */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--limestone);
+      color: var(--ash);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill-btn:hover { color: var(--parchment); border-color: var(--parchment); }
+    .pill-btn.active {
+      background: var(--campari);
+      border-color: var(--campari);
+      color: #fff;
+    }
+    .search-inp {
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      color: var(--parchment);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      min-width: 260px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--obsidian);
+      color: var(--ash);
+      font-size: 0.78rem;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    tr.row-tochka {
+      background: rgba(232, 74, 39, 0.09);
+    }
+    tr:hover td { background: rgba(242, 236, 225, 0.03); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--absinthe-soft); color: var(--absinthe); }
+    .b-warn { background: var(--amber-soft); color: var(--amber); }
+    .b-hot { background: var(--campari-soft); color: #FF957D; }
+
+    /* Barter Offers Grid */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .offer-card {
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.15s;
+    }
+    .offer-card.selected {
+      border-color: var(--absinthe);
+      box-shadow: 0 0 0 1px rgba(126, 224, 129, 0.35);
+    }
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .offer-title {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .offer-zero {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--absinthe-soft);
+      color: var(--absinthe);
+      white-space: nowrap;
+    }
+    .exchange-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ex-col {
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+    .ex-col h5 {
+      font-size: 0.8rem;
+      color: var(--ash);
+      margin-bottom: 6px;
+    }
+    .ex-col ul {
+      padding-left: 16px;
+      color: #E5DEC9;
+    }
+    .ex-col li { margin-bottom: 5px; }
+    .offer-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--ash);
+    }
+
+    /* Interactive TMA Prototype */
+    .tma-layout {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 28px;
+      align-items: center;
+    }
+    .phone-frame {
+      background: #0D0C0B;
+      border: 2px solid rgba(242, 236, 225, 0.22);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    }
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+    .tma-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tma-tab {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--limestone);
+      color: var(--ash);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tma-tab.active {
+      background: var(--campari);
+      border-color: var(--campari);
+      color: #fff;
+    }
+    .tma-pane { display: none; }
+    .tma-pane.active { display: block; }
+    .tcard-digital {
+      background: linear-gradient(135deg, #25201D, #161412);
+      border: 1px solid rgba(232, 74, 39, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .tcard-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-mock {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: var(--parchment);
+      color: var(--basalt);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-align: center;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+    .tma-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 11px;
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+    .tma-status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--absinthe-soft);
+      border: 1px solid rgba(126, 224, 129, 0.35);
+      color: var(--absinthe);
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    /* Builder & Agreement */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .range-group {
+      margin-bottom: 16px;
+    }
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+    .range-head strong { color: var(--absinthe); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--campari);
+      cursor: pointer;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .inp {
+      width: 100%;
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      color: var(--parchment);
+      padding: 9px 11px;
+      font-size: 0.86rem;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .metric-box {
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--ash);
+      margin-top: 4px;
+    }
+
+    /* Formal Printable Agreement Sheet */
+    .agreement-sheet {
+      margin-top: 24px;
+      background: #171513;
+      border: 1px solid rgba(242, 236, 225, 0.25);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .agreement-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .agreement-body {
+      font-size: 0.9rem;
+      color: #E7E0D3;
+      display: grid;
+      gap: 12px;
+    }
+    .agreement-clauses {
+      background: var(--basalt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.87rem;
+    }
+    .agreement-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .toast {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--absinthe);
+      display: none;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ash);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .split-2, .offers-grid, .tma-layout, .builder-grid, .exchange-cols {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .hero-copy, .matrix-card, .panel, .offer-card, .agreement-sheet { padding: 18px; }
+      .hero-facts, .metrics-grid, .field-row { grid-template-columns: 1fr; }
+      .search-inp { min-width: 100%; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .topbar, .no-print, .filter-bar, .tma-layout, #competitors, #audit { display: none !important; }
+      .agreement-sheet, .agreement-clauses, .panel, .metric-box {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #bbb !important;
+      }
+      .metric-val, .sec-title, h1, h2, h3 { color: #111 !important; }
+      .agreement-body, .metric-lbl, .sec-lead { color: #333 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <div class="brand-dot">Т×G</div>
+      <div>
+        <div class="brand-name">Арт-бар «Точка» × Global Team Partners</div>
+        <div class="brand-sub">Пятигорск · Коллаборация 0 ₽ / Бартер</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Навигация по разделам">
+      <a class="nav-link" href="#audit">История и аудит</a>
+      <a class="nav-link" href="#competitors">Конкуренты</a>
+      <a class="nav-link" href="#offers">Бартерные модели</a>
+      <a class="nav-link" href="#tma-demo">Демо T.CARD 2.0</a>
+      <a class="nav-link" href="#agreement">Оффер и соглашение</a>
+    </nav>
+    <div class="top-ctas">
+      <button class="btn no-print" onclick="window.print()">Скачать PDF</button>
+      <a class="btn btn-primary" href="#agreement">Согласовать оффер</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div>
+          <div class="kicker">Предложение о партнёрстве · 0 ₽ прямых вложений</div>
+          <h1 style="margin-top:16px;">Закрываем будний простой и очереди у бара в «Точке» — за бартер, без бюджета на подрядчиков</h1>
+          <p class="hero-sub" style="margin-top:14px;">
+            Мы изучили путь бара «Точка» с 2019 года, 11 конкурентов Пятигорска и отзывы гостей. Ваша площадка на Коста Хетагурова, 23 уже имеет культовый рейтинг 4.9 на Яндексе, но теряет кассу с понедельника по четверг и в пиковые часы у стойки. Мы закрываем оба узких места IT-системой, контентом и ивентами без оплаты деньгами.
+          </p>
+        </div>
+
+        <div class="hero-facts">
+          <div class="fact-item">
+            <div class="fact-k">Объект сотрудничества</div>
+            <div class="fact-v">Арт-бар «Точка» (Коста Хетагурова, 23)</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-k">Аудитория и рейтинги</div>
+            <div class="fact-v">Яндекс 4.9 · 2ГИС 4.6 · 21+ / 50–100 мест</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-k">Инициатор (Партнёр КМВ)</div>
+            <div class="fact-v">Global Team Partners × Глобал Плюс</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-k">Вход для бара</div>
+            <div class="fact-v" style="color:var(--absinthe);">0 ₽ из кассы · Пилот 30 дней</div>
+          </div>
+        </div>
+
+        <div class="hero-actions no-print">
+          <a href="#agreement" class="btn btn-primary">Собрать условия соглашения</a>
+          <a href="#tma-demo" class="btn">Посмотреть демо T.CARD 2.0</a>
+          <a href="#competitors" class="btn">Разбор 11 конкурентов</a>
+        </div>
+      </div>
+
+      <!-- SIGNATURE VISUAL: 7-DAY CAPACITY MATRIX -->
+      <aside class="matrix-card" aria-label="Матрица загрузки площадки по дням недели">
+        <div>
+          <div class="matrix-head">
+            <div>
+              <div class="matrix-title">Недельный баланс площадки</div>
+              <div class="matrix-sub">Где конкуренты забирают буднюю кассу Пятигорска</div>
+            </div>
+            <span class="badge b-hot">5 дней простоя</span>
+          </div>
+        </div>
+
+        <div class="week-grid">
+          <div class="day-row idle">
+            <span class="day-code">ПН</span>
+            <span class="day-note">«Точка» закрыта · Бункер/WOOD/Chester открыты</span>
+            <span class="day-pill pill-idle">Аренда идёт</span>
+          </div>
+          <div class="day-row idle">
+            <span class="day-code">ВТ</span>
+            <span class="day-note">«Точка» закрыта · Стендапы и ужины у соседей</span>
+            <span class="day-pill pill-idle">0 ₽ кассы</span>
+          </div>
+          <div class="day-row idle">
+            <span class="day-code">СР</span>
+            <span class="day-note">Слот под камерный квартирник / арт-ивент</span>
+            <span class="day-pill pill-idle">Резерв роста</span>
+          </div>
+          <div class="day-row idle">
+            <span class="day-code">ЧТ</span>
+            <span class="day-note">DAKI уже открыт · Точка может брать Pre-Weekend</span>
+            <span class="day-pill pill-idle">Слот GTP</span>
+          </div>
+          <div class="day-row peak">
+            <span class="day-code">ПТ</span>
+            <span class="day-note">18:00–05:00 · Пик посадки, очереди у бара</span>
+            <span class="day-pill pill-peak">Предзаказ TMA</span>
+          </div>
+          <div class="day-row peak">
+            <span class="day-code">СБ</span>
+            <span class="day-note">18:00–05:00 · DJ-сеты, высокий чек, FC/DC</span>
+            <span class="day-pill pill-peak">T.CARD 2.0</span>
+          </div>
+          <div class="day-row idle">
+            <span class="day-code">ВС</span>
+            <span class="day-note">PDVL и DAKI открыты · Слот под туристический чилл</span>
+            <span class="day-pill pill-idle">Резерв роста</span>
+          </div>
+        </div>
+
+        <div class="matrix-foot">
+          <strong>Ключевой вывод:</strong> Даже 2–4 спокойных партнёрских вечера в ЧТ/СР/ВС + предзаказ к столу в ПТ–СБ дают ощутимый прирост оборота без потери андеграунд-статуса бара.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 1: HISTORY & AUDIT -->
+  <section id="audit">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">История бара «Точка» и аудит точек роста</h2>
+        <p class="sec-lead">Факты из открытых реестров, афиш КМВ и отзывов гостей на Яндекс Картах и 2ГИС.</p>
+      </div>
+      <span class="sec-tag">2019–2026 · Проверенные данные</span>
+    </div>
+
+    <div class="split-2">
+      <div class="panel">
+        <h3>Эволюция проекта в Пятигорске</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">9 апреля 2019 · Старт юрлица</div>
+            <div class="tl-title">Основание ООО «ТОЧКА»</div>
+            <div class="tl-desc">Регистрация в Пятигорске (ИНН 2632113475, ОГРН 1192651006965, ОКВЭД 56.30 «Подача напитков»). Учредитель и руководитель — Владислав Борисович Филимонов.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2019–2021 · Первый адрес</div>
+            <div class="tl-title">Локация на ул. Октябрьской, 10 (Нижний рынок)</div>
+            <div class="tl-desc">Формирование ядра электронной тусовки Пятигорска и серии клубных событий (включая электронные вечеринки вроде Bass Nectar в 2021 г.). Позднее локация на Октябрьской закрылась, и в стр. 3 открылся пивной паб «Бункер».</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">6 сентября 2021 · Новая модель и переезд</div>
+            <div class="tl-title">Переход на ИП и открытие цоколя на Коста Хетагурова, 23</div>
+            <div class="tl-desc">Ликвидация ООО и продолжение деятельности через действующее ИП Филимонов В.Б. (ИНН 263215223165). Переезд в камерный каменный цоколь в центре города усилил статус закрытого арт-бара.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2025–2026 · Волна молодёжного туризма КМВ</div>
+            <div class="tl-title">Лидерство по атмосфере на фоне бурного роста КМВ</div>
+            <div class="tl-desc">Ставрополье принимает ~8,4–9 млн гостей в год; Пятигорск забирает ~30% поездок региона и лидирует среди туристов 25–34 лет. «Точка» держит рейтинг ~4.9 на Яндекс Картах (награда «Хорошее место») и ведёт канал @t0chka_t0chka.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Сильные стороны и скрытые потери выручки</h3>
+        <div class="audit-list">
+          <div class="audit-box strength">
+            <h4>Сильная база: коктейли, кухня и свой звук</h4>
+            <p>93–95% положительных оценок бара. Гости отмечают авторские миксы, бургер с мраморной говядиной, креветки темпура, VIP-зал, настольные игры, pet-friendly подход и сеты локальных DJ (Vlado Latsabidze, Farhad, Daria Banshee, A.Loopin, Yasone, коллаборации с RSB.Promo).</p>
+          </div>
+          <div class="audit-box gap">
+            <h4>Потеря №1: Заработок только 2 ночи из 7</h4>
+            <p>Базовый режим Пт–Сб (18:00–05:00) оставляет Пн–Чт и Вс без оборота, пока конкуренты (включая «Бункер Паб» на вашей старой точке) собирают будний трафик на стендапах, квизах и ужинах.</p>
+          </div>
+          <div class="audit-box gap">
+            <h4>Потеря №2: Очереди у барной стойки в часы пик</h4>
+            <p>При вместимости ~50–100 мест в пиковые часы гости ждут заказ у стойки и не дозаказывают 1–2 лишних круга коктейлей. Предзаказ из-за стола через Telegram снимает эту пробку.</p>
+          </div>
+          <div class="audit-box gap">
+            <h4>Потеря №3: Разрыв 2ГИС (4.6) vs Яндекс (4.9) и ручная T.CARD</h4>
+            <p>Отзывы про «цены выше среднего» и строгий FC нуждаются в цифровой упаковке ценности, а туристы с Машука и проспекта Кирова должны бронировать стол в 2 клика без звонка на +7 (906) 478-96-16.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COMPETITORS -->
+  <section id="competitors">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Конкурентная карта баров и клубов Пятигорска</h2>
+        <p class="sec-lead">Сравнение 11 заведений города по локации, графику, чеку и тому, за счёт чего связка «Точка» × Global Team Partners перехватывает аудиторию.</p>
+      </div>
+      <span class="sec-tag">11 заведений · Анализ 2ГИС / Яндекса</span>
+    </div>
+
+    <div class="filter-bar no-print">
+      <div class="pills" id="compFilters">
+        <button class="pill-btn active" data-cat="all">Все (11)</button>
+        <button class="pill-btn" data-cat="night">Ночной формат и танцы</button>
+        <button class="pill-btn" data-cat="gastro">Коктейль и гастробары</button>
+        <button class="pill-btn" data-cat="pub">Пабы и соседи по центру</button>
+        <button class="pill-btn" data-cat="karaoke">Караоке и лаунж</button>
+      </div>
+      <input class="search-inp" id="compSearch" type="search" placeholder="Поиск по названию, улице или фишке..." aria-label="Поиск по таблице конкурентов" />
+    </div>
+
+    <div class="table-wrap">
+      <table id="compTable">
+        <thead>
+          <tr>
+            <th style="min-width:170px;">Заведение и адрес</th>
+            <th style="min-width:130px;">График</th>
+            <th style="min-width:120px;">Рейтинг / Чек</th>
+            <th style="min-width:220px;">Сильная сторона конкурента</th>
+            <th style="min-width:240px;">Как «Точка» × GTP обыгрывает без бюджета</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-tochka" data-cat="night gastro">
+            <td><strong>Арт-бар «Точка» (Наш объект)</strong><br><span style="color:var(--ash);">ул. Коста Хетагурова, 23 (цоколь)</span></td>
+            <td>Пт–Сб 18:00–05:00<br><span class="badge b-hot">5 дней простоя</span></td>
+            <td>Яндекс <strong>4.9</strong> · 2ГИС <strong>4.6</strong><br>Выше среднего</td>
+            <td>Электронная сцена (house/techno/dark disco), авторские коктейли, арт-вечеринки, VIP-зал, 21+.</td>
+            <td>Сохраняем элитарность Пт–Сб + монетизируем ЧТ/ВС, убираем очередь у бара через TMA и поднимаем 2ГИС до 4.9.</td>
+          </tr>
+          <tr data-cat="pub">
+            <td><strong>Бункер Паб</strong><br><span style="color:var(--ash);">ул. Октябрьская, 10, стр. 3</span></td>
+            <td>Ежедневно 15:00–03:00<br><span class="badge b-ok">7 дней в работе</span></td>
+            <td>~<strong>4.9</strong> (премия 2ГИС)<br>Средний (~30 мест)</td>
+            <td>Занял старый адрес «Точки». Стабильно собирает будни через Stand Up, квизы, мафию, муз-лото и раков.</td>
+            <td>Не идём в пиво/раки — запускаем в «Точке» интеллектуальный и tech-нетворкинг в ЧТ + коктейльный арт-уровень, недоступный пабу.</td>
+          </tr>
+          <tr data-cat="gastro">
+            <td><strong>WOOD Bar</strong><br><span style="color:var(--ash);">пр. 40 лет Октября, 60Б</span></td>
+            <td>Ежедневно 12:00–00:00 (Пт–Сб до 01:00)</td>
+            <td><strong>4.8–5.0</strong><br>500–1 000 ₽</td>
+            <td>До 80 мест, фотогеничная подача коктейлей (печать, декор), гриль, спорт-трансляции каждый день.</td>
+            <td>WOOD закрывается в 00:00–01:00. Настраиваем перехват гостей на продолжение ночи и закрываем будние ужины арт-событиями.</td>
+          </tr>
+          <tr data-cat="night">
+            <td><strong>Party Bar PDVL (ПДВЛ)</strong><br><span style="color:var(--ash);">пр. Кирова, 25А / 27</span></td>
+            <td>Пт–Вс 23:00–06:00</td>
+            <td>Яндекс <strong>4.3</strong> · 2ГИС <strong>3.5</strong><br>800–1 500 ₽</td>
+            <td>Первая линия «Бродвея», трафик гуляющей молодёжи и работа в воскресенье до 06:00.</td>
+            <td>Существенно уступает «Точке» по рейтингу кухни и сервиса (3.5 на 2ГИС). Забираем взрослую (25–34) платежеспособную аудиторию 2ГИС/Яндекса.</td>
+          </tr>
+          <tr data-cat="night gastro">
+            <td><strong>DAKI Restaurant &amp; Club</strong><br><span style="color:var(--ash);">ул. Октябрьская, 17 (ТРЦ «Арбат»)</span></td>
+            <td>Чт, Вс 14:00–01:00; Пт–Сб 14:00–05:00</td>
+            <td>~<strong>4.7</strong><br>2 500–5 000 ₽</td>
+            <td>Панорамная терраса до 150 чел., морепродукты, караоке, активно работает в четверг и воскресенье.</td>
+            <td>Чек в 2–3 раза выше. «Точка» выигрывает камерностью, ценой входа и настоящим андеграунд-звуком без официозного пафоса.</td>
+          </tr>
+          <tr data-cat="pub">
+            <td><strong>Chester Pub</strong><br><span style="color:var(--ash);">ул. Первомайская, 157А</span></td>
+            <td>Вс–Чт 12:00–01:00; Пт–Сб 12:00–02:00</td>
+            <td><strong>4.9–5.0</strong><br>1 000–1 500 ₽</td>
+            <td>Двухэтажный английский паб, 30+ сортов разливного, живая музыка, сильная репутация.</td>
+            <td>Классическая пабная аудитория. После 01:00 в выходные ценители танцев и коктейлей ищут продолжение до 05:00 — приводим их в «Точку».</td>
+          </tr>
+          <tr data-cat="gastro pub">
+            <td><strong>Цех этого города</strong><br><span style="color:var(--ash);">ул. Козлова, 36Б</span></td>
+            <td>Вс–Чт до 01:00; Пт–Сб до 03:00</td>
+            <td><strong>4.8–5.0</strong><br>Браслет 150–400 ₽ + себестоимость</td>
+            <td>Вирусная модель «меню по себестоимости» в 3 минутах пешком от «Точки», огромная посадка.</td>
+            <td>Формат потокового застолья. Внедряем для «Точки» цифровую T.CARD 2.0 с привилегиями и авторские сеты, чтобы удержать маржу без демпинга.</td>
+          </tr>
+          <tr data-cat="gastro">
+            <td><strong>The 312</strong><br><span style="color:var(--ash);">ул. Орджоникидзе, 9А</span></td>
+            <td>12:00–00:00 / 02:00 (утром с 09:00)</td>
+            <td><strong>5.0</strong><br>1 500–2 200 ₽</td>
+            <td>3 этажа в эстетике Чикаго 1930-х, Deep Dish пицца, концерты, высокий статус на картах.</td>
+            <td>Ресторанно-концертный профиль, закрывается раньше. Для «Точки» делаем ставку на электронный арт-клуб и ночной Reels-контент.</td>
+          </tr>
+          <tr data-cat="karaoke">
+            <td><strong>Мята resto•lounge</strong><br><span style="color:var(--ash);">Центр Пятигорска</span></td>
+            <td>Вечер / ночь</td>
+            <td>~<strong>4.9</strong><br>Средний+</td>
+            <td>Федеральная сеть, сильные паровые коктейли, спокойный deep house, удобна для начала вечера.</td>
+            <td>Нет танцпола и ночной динамики. Отличная точка для туристического перетекания на afterparty после 23:00.</td>
+          </tr>
+          <tr data-cat="karaoke night">
+            <td><strong>Истерика / Avenue / Marandi</strong><br><span style="color:var(--ash);">Центральные районы Пятигорска</span></td>
+            <td>Истерика ежедн. до 06:00; др. Пт–Сб</td>
+            <td><strong>4.4–4.6</strong><br>Средний+</td>
+            <td>Закрывают спрос на караоке, дни рождения, банкеты и поп-танцы.</td>
+            <td>Принципиально иная музыкальная культура. Показываем туристам и резидентам в поиске чёткий выбор: «электроника и крафт-коктейли без поп-караоке».</td>
+          </tr>
+          <tr data-cat="pub">
+            <td><strong>Пивной БуфетЪ / Хочу Пива / Амигос</strong><br><span style="color:var(--ash);">Коста Хетагурова, 34 / Козлова, 28Б / Кирова, 58</span></td>
+            <td>Ежедневно с утра до 00:00–02:00</td>
+            <td><strong>4.9–5.0</strong><br>300–1 000 ₽</td>
+            <td>«Пивной БуфетЪ» работает прямо на той же улице (Коста Хетагурова, 34), «Хочу Пива» силён настойками и крафтом.</td>
+            <td>Прямой сосед на улице! Превращаем Коста Хетагурова в «барный кластер»: тёплый трафик после пивных баров заходит к вам за коктейлями и музыкой.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 4 BARTER MODELS -->
+  <section id="offers">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">4 модели сотрудничества без вложений (0 ₽ / Бартер)</h2>
+        <p class="sec-lead">Мы не выставляем счетов на запуск и ведение. Вся разработка, контент и привлечение гостей обмениваются на внутренний бартерный ресурс бара (себестоимость для вас ~30–35%) или долю в новых будних событиях.</p>
+      </div>
+      <span class="sec-tag">Win-Win · Взаимозачёт</span>
+    </div>
+
+    <div class="offers-grid">
+      <article class="offer-card selected" data-pkg-card="A">
+        <div>
+          <div class="offer-top">
+            <h3 class="offer-title">Модель А · «ТОЧКА Digital Hub &amp; T.CARD 2.0»</h3>
+            <span class="offer-zero">0 ₽ вложений</span>
+          </div>
+          <p style="font-size:0.87rem; color:#D7CFC2; margin-top:8px;">
+            За 48–72 часа запускаем фирменный Telegram Mini App прямо под каналом <code>@t0chka_t0chka</code>. Снимаем пробки у бара и собираем собственную CRM-базу гостей.
+          </p>
+          <div class="exchange-cols" style="margin-top:14px;">
+            <div class="ex-col">
+              <h5>Вклад Global Team Partners</h5>
+              <ul>
+                <li>Mini App: бронь столов / VIP-зала в 2 тапа</li>
+                <li>Цифровая карта <strong>T.CARD 2.0</strong> (QR + история визитов)</li>
+                <li>Быстрый предзаказ коктейлей и кухни к столу</li>
+                <li>AI-хостес 24/7: ответы про DJ, FC/DC 21+ и меню</li>
+              </ul>
+            </div>
+            <div class="ex-col">
+              <h5>Бартер со стороны «Точки»</h5>
+              <ul>
+                <li>Депозитный бартерный лимит по меню (ориентир 20 000 ₽/мес)</li>
+                <li>2 приоритетных VIP-стола в месяц для встреч партнёра</li>
+                <li>Отметка Tech Partner в Mini App и QR-тейбл-тентах</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="offer-foot">
+          <span>Рыночная цена разработки: ~140 000 ₽ · Для бара: 0 ₽ кэша</span>
+          <button class="btn btn-primary" onclick="selectModel('A')">Выбрать в соглашение</button>
+        </div>
+      </article>
+
+      <article class="offer-card" data-pkg-card="B">
+        <div>
+          <div class="offer-top">
+            <h3 class="offer-title">Модель Б · «Анти-Простой: Резиденция Будней»</h3>
+            <span class="offer-zero">0 ₽ аренды / риска</span>
+          </div>
+          <p style="font-size:0.87rem; color:#D7CFC2; margin-top:8px;">
+            Заполняем мёртвые часы Пн–Чт и Вс закрытыми и камерными событиями. Бар не платит за привоз, рекламу и организацию — и забирает всю кассу бара и кухни.
+          </p>
+          <div class="exchange-cols" style="margin-top:14px;">
+            <div class="ex-col">
+              <h5>Вклад Global Team Partners</h5>
+              <ul>
+                <li>2–4 ивента/мес: <em>Business &amp; Tech Afterhours КМВ</em>, <em>Digital Art / Квартирники</em></li>
+                <li>Сбор гостей и регистрация через Mini App + комьюнити КМВ</li>
+                <li>Афиши, модерация программы и фото/видеоотчёт</li>
+              </ul>
+            </div>
+            <div class="ex-col">
+              <h5>Условия площадки</h5>
+              <ul>
+                <li>Предоставление зала в ЧТ / СР / ВС без фиксированной аренды</li>
+                <li><strong>100% кассы бара и кухни</strong> остаётся у «Точки»</li>
+                <li>Бартерный стол для команды/спикеров (или 50/50 если вход платный)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="offer-foot">
+          <span>Оживляет 5 пустующих дней в неделю без отвлечения арт-отдела</span>
+          <button class="btn" onclick="selectModel('B')">Выбрать в соглашение</button>
+        </div>
+      </article>
+
+      <article class="offer-card" data-pkg-card="C">
+        <div>
+          <div class="offer-top">
+            <h3 class="offer-title">Модель В · «Контент-Завод &amp; Туристы КМВ»</h3>
+            <span class="offer-zero">Промо-бартер</span>
+          </div>
+          <p style="font-size:0.87rem; color:#D7CFC2; margin-top:8px;">
+            Перехватываем растущий поток молодых туристов Пятигорска (25–34 лет) через вертикальные Reels/Shorts и добор отзывов на 2ГИС с 4.6 до 4.9+.
+          </p>
+          <div class="exchange-cols" style="margin-top:14px;">
+            <div class="ex-col">
+              <h5>Вклад Global Team Partners</h5>
+              <ul>
+                <li>15–30 вертикальных роликов и видео-афиш в месяц из ваших исходников</li>
+                <li>Гео-SEO в Яндекс Картах и 2ГИС («коктейль-бар Пятигорск»)</li>
+                <li>Воронка отзывов через T.CARD (+0.3 балла на 2ГИС)</li>
+              </ul>
+            </div>
+            <div class="ex-col">
+              <h5>Бартер со стороны «Точки»</h5>
+              <ul>
+                <li>Partner Guest-List (8–12 проходок/мес для гостей GTP, тратящих на баре)</li>
+                <li>2–4 сертификата на авторские сеты для кросс-розыгрышей</li>
+                <li>Репосты совместных рилс и рекомендация партнёра</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="offer-foot">
+          <span>Превращаем бесплатные проходки в живые заказы компаний</span>
+          <button class="btn" onclick="selectModel('C')">Выбрать в соглашение</button>
+        </div>
+      </article>
+
+      <article class="offer-card" data-pkg-card="D">
+        <div>
+          <div class="offer-top">
+            <h3 class="offer-title">Модель Г · «Пилот 30 дней 360° без риска»</h3>
+            <span class="offer-zero">Рекомендуемый старт</span>
+          </div>
+          <p style="font-size:0.87rem; color:#D7CFC2; margin-top:8px;">
+            Объединяем Модели А + Б + В в единый 30-дневный тест-драйв. Проверяете реальный прирост броней, отзывов и будней на цифрах перед долгим контрактом.
+          </p>
+          <div class="exchange-cols" style="margin-top:14px;">
+            <div class="ex-col">
+              <h5>Полный пакет за 30 дней</h5>
+              <ul>
+                <li>Запуск Mini App + T.CARD 2.0 за 48–72 ч</li>
+                <li>2 тестовых будних вечера (ЧТ или ВС) с нашим потоком гостей</li>
+                <li>15 видео-афиш / Reels + механика роста рейтинга 2ГИС</li>
+              </ul>
+            </div>
+            <div class="ex-col">
+              <h5>Гарантия нулевого риска</h5>
+              <ul>
+                <li>0 ₽ авансов, штрафов и обязательств на выход</li>
+                <li>Взаимозачёт только депозитом по меню + Guest-List</li>
+                <li>Сверка итогов через 30 дней по факту кассы и броней</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="offer-foot">
+          <span>Оптимальный формат для быстрого подписания за 1 встречу</span>
+          <button class="btn btn-green" onclick="selectModel('D')">Выбрать Пилот 360°</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE TMA PROTOTYPE -->
+  <section id="tma-demo">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Живой прототип: Telegram Mini App «ТОЧКА Hub»</h2>
+        <p class="sec-lead">Так будет выглядеть цифровой кабинет вашего гостя внутри Telegram-канала @t0chka_t0chka через 48 часов после согласования. Покликайте вкладки.</p>
+      </div>
+      <span class="sec-tag">Готовность к запуску: 48–72 часа</span>
+    </div>
+
+    <div class="tma-layout">
+      <div class="panel">
+        <h3>Что меняет Mini App в экономике бара уже в первую неделю</h3>
+        <div class="audit-list" style="margin-top:14px;">
+          <div class="audit-box strength">
+            <h4>1. Разгрузка бармена в пятницу и субботу</h4>
+            <p>Гость за столиком сканирует QR-тейбл-тент, открывает меню без ожидания официанта и отправляет предзаказ коктейлей или бургеров прямо на кухню и стойку. Плюс +1–2 повторных заказа за ночь.</p>
+          </div>
+          <div class="audit-box strength">
+            <h4>2. Оцифровка T.CARD без пластиковых потерь</h4>
+            <p>Вместо ручной проверки карт каждый посетитель получает персональную электронную карту с историей визитов и триггерами возврата: бар получает 100% свою базу в Telegram вместо обезличенного трафика.</p>
+          </div>
+          <div class="audit-box strength">
+            <h4>3. Автоматический сбор отзывов для 2ГИС (4.6 → 4.9)</h4>
+            <p>На следующий день после чекина AI-ассистент благодарит гостя и предлагает комплимент на следующий визит за честный отзыв на 2ГИС и Яндекс Картах.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame" aria-label="Интерактивный макет Telegram Mini App для бара Точка">
+        <div class="phone-top">
+          <strong>@t0chka_t0chka · Mini App</strong>
+          <span style="color:var(--absinthe); font-weight:700;">● 21+ · Пятигорск</span>
+        </div>
+
+        <div class="tma-tabs">
+          <button class="tma-tab active" onclick="switchTmaTab('card', this)">T.CARD 2.0</button>
+          <button class="tma-tab" onclick="switchTmaTab('bar', this)">Без очереди</button>
+          <button class="tma-tab" onclick="switchTmaTab('book', this)">Столы &amp; Афиша</button>
+        </div>
+
+        <div class="tma-pane active" id="tma-card">
+          <div class="tcard-digital">
+            <div class="tcard-row">
+              <div>
+                <div style="font-size:0.74rem; color:var(--ash);">Цифровая карта резидента</div>
+                <div style="font-family:var(--font-display); font-size:1.1rem; font-weight:800; margin:2px 0;">T.CARD · #0482</div>
+                <div style="font-size:0.78rem; color:var(--absinthe);">Скидка на вход + приоритет брони</div>
+              </div>
+              <div class="qr-mock">QR<br>FC/DC</div>
+            </div>
+          </div>
+          <div class="tma-item">
+            <div>
+              <strong>Бонус за отзыв в 2ГИС</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Комплиментарный шот при следующем визите</div>
+            </div>
+            <button class="btn btn-primary" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Ссылка на 2ГИС и купон #2GIS-OK активированы в вашей T.CARD!')">Активировать</button>
+          </div>
+          <div class="tma-item">
+            <div>
+              <strong>Пригласить друзей</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Guest-pass на вход без очереди до 23:00</div>
+            </div>
+            <button class="btn" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Гостевой QR-пропуск сформирован. Передайте ссылку другу в Telegram!')">Выдать pass</button>
+          </div>
+        </div>
+
+        <div class="tma-pane" id="tma-bar">
+          <div class="tma-item">
+            <div>
+              <strong>Авторский коктейль-сет ×2</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Подача прямо к столу №4 без очереди</div>
+            </div>
+            <button class="btn btn-primary" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Предзаказ отправлен бармену. Готовность на стол №4 — ~6 мин.')">Заказать</button>
+          </div>
+          <div class="tma-item">
+            <div>
+              <strong>Бургер с мраморной говядиной</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Чеддер, сулугуни, соус блю-чиз</div>
+            </div>
+            <button class="btn btn-primary" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Заказ передан на кухню! Уведомление придёт в Telegram.')">Заказать</button>
+          </div>
+          <div class="tma-item">
+            <div>
+              <strong>Креветки темпура (свит-чили)</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Хит к напиткам и компании</div>
+            </div>
+            <button class="btn btn-primary" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Креветки темпура добавлены в текущий счёт стола.')">Заказать</button>
+          </div>
+        </div>
+
+        <div class="tma-pane" id="tma-book">
+          <div class="tma-item">
+            <div>
+              <strong>ЧТ · Business &amp; Art Afterhours</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Коллаборация GTP × Точка · Вход по регистрации</div>
+            </div>
+            <button class="btn btn-green" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Вы записаны на четверг! Напоминание придёт за 3 часа.')">Иду</button>
+          </div>
+          <div class="tma-item">
+            <div>
+              <strong>ПТ–СБ · House &amp; Tech Night (23:00)</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Основной зал (2–6 мест) или VIP-зона</div>
+            </div>
+            <button class="btn btn-primary" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('Запрос на бронь стола передан хостес (+7 906 478-96-16).')">Бронь</button>
+          </div>
+          <div class="tma-item">
+            <div>
+              <strong>AI-вопрос про FC/DC или настолки</strong>
+              <div style="font-size:0.75rem; color:var(--ash);">Ответ в Telegram за 3 секунды 24/7</div>
+            </div>
+            <button class="btn" style="padding:6px 10px; font-size:0.75rem;" onclick="showTmaFeedback('AI-хостес: сегодня вход 21+, старт DJ в 23:00, настольные игры бесплатны для столов.')">Спросить</button>
+          </div>
+        </div>
+
+        <div class="tma-status" id="tmaFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: BUILDER & COLLABORATION AGREEMENT -->
+  <section id="agreement">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Калькулятор бартера и Соглашение о сотрудничестве</h2>
+        <p class="sec-lead">Настройте параметры под ваш зал — система покажет прогнозную экономику и сразу сформирует готовый текст Collaboration &amp; Barter Agreement для отправки или печати.</p>
+      </div>
+      <span class="sec-tag">Прогнозная модель · 0 ₽ кэш-вложений</span>
+    </div>
+
+    <div class="builder-grid">
+      <div class="panel">
+        <h3>Параметры взаимодействия</h3>
+
+        <div class="range-group" style="margin-top:12px;">
+          <div class="range-head"><span>Формат партнёрства</span><strong id="lblModelName">Модель Г · Пилот 30 дней 360°</strong></div>
+          <select class="inp" id="selModel" onchange="recalcAgreement()">
+            <option value="A">Модель А · Цифровой хаб + T.CARD 2.0 (за депозитный бартер)</option>
+            <option value="B">Модель Б · Загрузка будней ЧТ/ВС (100% кассы бара)</option>
+            <option value="C">Модель В · Контент-завод + Гео-SEO 2ГИС (за Guest-List)</option>
+            <option value="D" selected>Модель Г · Полный Пилот 30 дней 360° (А + Б + В)</option>
+          </select>
+        </div>
+
+        <div class="range-group">
+          <div class="range-head"><span>Будних ивентов в месяц (ЧТ / СР / ВС)</span><strong id="lblEvents">3 вечера</strong></div>
+          <input type="range" id="rngEvents" min="0" max="8" step="1" value="3" oninput="recalcAgreement()" />
+        </div>
+
+        <div class="range-group">
+          <div class="range-head"><span>Гостей на один будний вечер</span><strong id="lblGuests">35 человек</strong></div>
+          <input type="range" id="rngGuests" min="15" max="70" step="5" value="35" oninput="recalcAgreement()" />
+        </div>
+
+        <div class="range-group">
+          <div class="range-head"><span>Средний чек гостя (бар + кухня)</span><strong id="lblCheck">1 400 ₽</strong></div>
+          <input type="range" id="rngCheck" min="800" max="2800" step="100" value="1400" oninput="recalcAgreement()" />
+        </div>
+
+        <div class="range-group">
+          <div class="range-head"><span>Бартерный депозит по меню для GTP в месяц</span><strong id="lblDeposit">20 000 ₽</strong></div>
+          <input type="range" id="rngDeposit" min="0" max="45000" step="5000" value="20000" oninput="recalcAgreement()" />
+        </div>
+
+        <div class="range-group">
+          <div class="range-head"><span>Пул гостевых проходок (Partner Guest-List / мес)</span><strong id="lblPass">10 проходок</strong></div>
+          <input type="range" id="rngPass" min="0" max="24" step="2" value="10" oninput="recalcAgreement()" />
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="inPartnerRep" style="font-size:0.76rem; color:var(--ash);">Представитель бара «Точка»</label>
+            <input class="inp" id="inPartnerRep" type="text" value="Филимонов Владислав Борисович (или уполномоченный представитель)" oninput="recalcAgreement()" />
+          </div>
+          <div>
+            <label for="inPartnerContact" style="font-size:0.76rem; color:var(--ash);">Контакт площадки</label>
+            <input class="inp" id="inPartnerContact" type="text" value="+7 (906) 478-96-16 · @t0chka_t0chka" oninput="recalcAgreement()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Экономический баланс (расчётный ориентир за 30 дней)</h3>
+        <div class="metrics-grid" style="margin-top:12px;">
+          <div class="metric-box">
+            <div class="metric-val" style="color:var(--absinthe);">0 ₽</div>
+            <div class="metric-lbl">Денежная оплата со стороны бара «Точка»</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="outExtraRev">185 000 ₽</div>
+            <div class="metric-lbl">Прогноз доп. выручки бара за 30 дней (будни + ускорение стойки)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="outRealCost" style="color:var(--amber);">6 400 ₽</div>
+            <div class="metric-lbl">Фактическая себестоимость бартера для бара (~32% food/pour cost)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="outNetEffect" style="color:var(--absinthe);">+119 400 ₽</div>
+            <div class="metric-lbl">Расчётная маржинальная прибыль бара за 30 дней (после себестоимости)</div>
+          </div>
+        </div>
+
+        <div class="audit-box strength" style="margin-bottom:12px;">
+          <h4>Почему это безопасно для кассы «Точки»</h4>
+          <p id="outSummaryNote">Вы отдаёте бартер по розничной цене меню, где реальные затраты на продукты и напитки составляют ~32%. Взамен получаете цифровые инструменты, контент и новых гостей в непиковые дни рыночной стоимостью от 140 000 ₽ без единого рубля предоплаты.</p>
+        </div>
+
+        <div class="audit-box gap">
+          <h4>Порядок старта за 3 шага</h4>
+          <p>1) Согласовываем формат в Telegram за 10 минут → 2) Мы собираем демо Mini App и T.CARD 2.0 за 48–72 часа → 3) Проводим первый совместный вечер и сверяем результат через 30 дней.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMAL AGREEMENT PREVIEW -->
+    <div class="agreement-sheet" id="agreementDoc">
+      <div class="agreement-head">
+        <div>
+          <div style="font-size:0.78rem; color:var(--campari); font-weight:700;">COLLABORATION &amp; BARTER PARTNERSHIP OFFER</div>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; margin-top:4px;">Протокол партнёрского сотрудничества (Оферта без денежных вложений)</h3>
+        </div>
+        <span class="badge b-ok" id="agBadge">Пилот 30 дней · 0 ₽ кэша</span>
+      </div>
+
+      <div class="agreement-body">
+        <p>
+          <strong>Сторона 1 (Площадка):</strong> Арт-бар «Точка» (г. Пятигорск, ул. Коста Хетагурова, 23; <span id="agRep">Филимонов Владислав Борисович (или уполномоченный представитель)</span>, контакт: <span id="agContact">+7 (906) 478-96-16 · @t0chka_t0chka</span>).<br />
+          <strong>Сторона 2 (Технологический и промо-партнёр):</strong> Global Team Partners × Глобал Плюс (КМВ), контакт: Telegram <code>@true1team</code> / <code>@unityspiritpartners</code>.
+        </p>
+
+        <div class="agreement-clauses" id="agClauses">
+          <!-- Динамически обновляется JS -->
+        </div>
+
+        <p style="font-size:0.82rem; color:var(--ash);">
+          Настоящий протокол является нефинансовым рамочным предложением о сотрудничестве (Memorandum of Collaboration) и вступает в силу после подтверждения сторонами в переписке Telegram / на личной встрече в Пятигорске.
+        </p>
+      </div>
+
+      <div class="agreement-actions no-print">
+        <button class="btn btn-primary" onclick="copyAgreement()">Скопировать текст соглашения</button>
+        <button class="btn" onclick="copyOutreachPitch()">Скопировать сопроводительное письмо для «Точки»</button>
+        <a class="btn btn-green" id="tgSendBtn" href="https://t.me/true1team" target="_blank" rel="noopener">Подтвердить оффер в Telegram</a>
+        <button class="btn" onclick="window.print()">Печать / Сохранить PDF</button>
+      </div>
+      <div class="toast" id="copyToast">Скопировано в буфер обмена!</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Арт-бар «Точка» (Пятигорск, ул. Коста Хетагурова, 23) × Global Team Partners · Подготовлено 27.11.2026</div>
+    <div>Единая экосистема КМВ: Пятигорск · Кисловодск · Ессентуки · Железноводск</div>
+  </footer>
+
+</main>
+
+<script>
+  const MODEL_META = {
+    A: {
+      name: 'Модель А · ТОЧКА Digital Hub & T.CARD 2.0',
+      badge: 'IT за депозитный бартер · 0 ₽',
+      p2: 'Сторона 2 разрабатывает и запускает за 48–72 часа Telegram Mini App (онлайн-бронь столов/VIP, цифровая T.CARD 2.0, предзаказ к столу без очереди у стойки, AI-хостес 24/7) без денежной оплаты.',
+      boostFactor: 0.08
+    },
+    B: {
+      name: 'Модель Б · Анти-Простой: Резиденция Будней',
+      badge: 'Загрузка будней · 100% кассы бара',
+      p2: 'Сторона 2 организует, анонсирует и приводит гостей на согласованные камерные ивенты в непиковые дни (ЧТ/СР/ВС). Сторона 1 предоставляет площадку без аренды и забирает 100% кассы бара и кухни.',
+      boostFactor: 0.02
+    },
+    C: {
+      name: 'Модель В · Контент-Завод & Туристы КМВ',
+      badge: 'Промо и Гео-SEO за Guest-List',
+      p2: 'Сторона 2 производит до 15–30 вертикальных роликов/видео-афиш в месяц из материалов бара, выравнивает рейтинг 2ГИС (4.6 → 4.9+) и направляет поток молодых туристов КМВ.',
+      boostFactor: 0.06
+    },
+    D: {
+      name: 'Модель Г · Полный Пилот 30 дней 360°',
+      badge: 'Пилот 30 дней · 0 ₽ кэша',
+      p2: 'Сторона 2 запускает комплекс 360° на 30-дневный пилот: Telegram Mini App + T.CARD 2.0 за 48–72 часа, серию будних камерных вечеров без аренды и ежемесячный пакет видео-афиш + Гео-SEO 2ГИС/Яндекс.',
+      boostFactor: 0.12
+    }
+  };
+
+  function fmt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function selectModel(code) {
+    document.getElementById('selModel').value = code;
+    document.querySelectorAll('.offer-card').forEach(c => {
+      c.classList.toggle('selected', c.getAttribute('data-pkg-card') === code);
+    });
+    if (code === 'A' && document.getElementById('rngEvents').value === '3') {
+      document.getElementById('rngEvents').value = 0;
+    } else if (code !== 'A' && document.getElementById('rngEvents').value === '0') {
+      document.getElementById('rngEvents').value = 3;
+    }
+    recalcAgreement();
+    document.getElementById('agreement').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function recalcAgreement() {
+    const code = document.getElementById('selModel').value;
+    const meta = MODEL_META[code];
+    const events = parseInt(document.getElementById('rngEvents').value, 10);
+    const guests = parseInt(document.getElementById('rngGuests').value, 10);
+    const check = parseInt(document.getElementById('rngCheck').value, 10);
+    const deposit = parseInt(document.getElementById('rngDeposit').value, 10);
+    const passes = parseInt(document.getElementById('rngPass').value, 10);
+    const rep = document.getElementById('inPartnerRep').value.trim() || 'Представитель арт-бара «Точка»';
+    const contact = document.getElementById('inPartnerContact').value.trim() || '+7 (906) 478-96-16 · @t0chka_t0chka';
+
+    document.querySelectorAll('.offer-card').forEach(c => {
+      c.classList.toggle('selected', c.getAttribute('data-pkg-card') === code);
+    });
+
+    document.getElementById('lblModelName').textContent = meta.name;
+    document.getElementById('lblEvents').textContent = events + ' веч./мес';
+    document.getElementById('lblGuests').textContent = guests + ' чел.';
+    document.getElementById('lblCheck').textContent = fmt(check) + ' ₽';
+    document.getElementById('lblDeposit').textContent = fmt(deposit) + ' ₽';
+    document.getElementById('lblPass').textContent = passes + ' проходок';
+
+    // Forecast calculation (clearly an analytical projection):
+    // 1) Weekday event gross = events * guests * check
+    // 2) Weekend bar speedup + guest-list company spend (guests brought via passes/TMA)
+    const weekdayRev = events * guests * check;
+    const passRevenue = passes * (check * 1.35);
+    const digitalSpeedupRev = (code === 'A' || code === 'C' || code === 'D') ? Math.round(guests * check * 8 * meta.boostFactor) : 0;
+    const totalExtraRev = weekdayRev + passRevenue + digitalSpeedupRev;
+
+    // Bar real COGS (~32% food & beverage cost on barter deposit) and ~68% gross margin on extra revenue
+    const realBarterCost = Math.round(deposit * 0.32);
+    const grossMarginOnExtra = Math.round(totalExtraRev * 0.68);
+    const netEffect = grossMarginOnExtra - realBarterCost;
+
+    document.getElementById('outExtraRev').textContent = fmt(totalExtraRev) + ' ₽';
+    document.getElementById('outRealCost').textContent = fmt(realBarterCost) + ' ₽';
+    document.getElementById('outNetEffect').textContent = (netEffect >= 0 ? '+' : '') + fmt(netEffect) + ' ₽';
+
+    document.getElementById('agBadge').textContent = meta.badge;
+    document.getElementById('agRep').textContent = rep;
+    document.getElementById('agContact').textContent = contact;
+
+    const clausesHtml = `
+      <div><strong>1. Предмет соглашения:</strong> Стороны запускают нефинансовое партнёрство по модели <em>${meta.name}</em> на тестовый период <strong>30 календарных дней</strong> без денежной предоплаты и абонентских платежей со стороны бара «Точка».</div>
+      <div><strong>2. Обязательства Global Team Partners:</strong> ${meta.p2}</div>
+      <div><strong>3. Встречный бартер площадки (0 ₽ кэша):</strong> Сторона 1 выделяет бартерный депозитный лимит по меню <strong>${fmt(deposit)} ₽/мес</strong> (фактическая себестоимость для бара ~${fmt(realBarterCost)} ₽), пул гостевых проходок (Partner Guest-List / T.CARD) <strong>${passes} шт./мес</strong> и <strong>${events}</strong> слота(ов) в непиковые дни (ЧТ/СР/ВС) при сохранении <strong>100% кассы бара и кухни</strong> за Стороной 1.</div>
+      <div><strong>4. Прозрачность и права:</strong> База гостей T.CARD 2.0 и каналы площадки принадлежат Стороне 1. Размещение логотипа партнёра и QR-ссылки в Mini App и тейбл-тентах согласуется в стиле заведения. Любая сторона может завершить или расширить пилот по итогам 30 дней без штрафов.</div>
+    `;
+    document.getElementById('agClauses').innerHTML = clausesHtml;
+
+    const tgMsg = encodeURIComponent(
+      `Здравствуйте! Посмотрели партнёрский хаб для бара «Точка» (Пятигорск). Выбран формат: ${meta.name}. ` +
+      `Будних ивентов: ${events}/мес, бартерный депозит: ${fmt(deposit)} ₽, Guest-List: ${passes}. Готовы обсудить запуск пилота на 30 дней без вложений!`
+    );
+    document.getElementById('tgSendBtn').href = `https://t.me/true1team?text=${tgMsg}`;
+  }
+
+  function copyAgreement() {
+    const rep = document.getElementById('agRep').textContent;
+    const contact = document.getElementById('agContact').textContent;
+    const clauses = Array.from(document.querySelectorAll('#agClauses > div')).map(d => d.textContent.trim()).join('\n\n');
+    const fullText = [
+      'ПАРТНЁРСКОЕ СОГЛАШЕНИЕ О СОТРУДНИЧЕСТВЕ И БАРТЕРЕ (0 ₽ ВЛОЖЕНИЙ)',
+      'Площадка: Арт-бар «Точка» (Пятигорск, ул. Коста Хетагурова, 23) — ' + rep + ' (' + contact + ')',
+      'Партнёр: Global Team Partners × Глобал Плюс (КМВ) — @true1team / @unityspiritpartners',
+      '',
+      clauses,
+      '',
+      'Онлайн-хаб предложения: ' + window.location.href
+    ].join('\n');
+
+    navigator.clipboard.writeText(fullText).then(() => {
+      const toast = document.getElementById('copyToast');
+      toast.textContent = 'Текст партнёрского соглашения скопирован в буфер обмена!';
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3500);
+    });
+  }
+
+  function copyOutreachPitch() {
+    const hubUrl = window.location.href.split('#')[0];
+    const code = document.getElementById('selModel').value;
+    const meta = MODEL_META[code];
+    const msg = [
+      'Добрый день, команда арт-бара «Точка»!',
+      'Мы из Global Team Partners × Глобал Плюс (работаем на КМВ). Разобрали ваш формат на Коста Хетагурова, 23, конкурентов по Пятигорску («Бункер», WOOD, PDVL, DAKI, Цех) и собрали персональный партнёрский хаб с предложением сотрудничества без денежных вложений (0 ₽ / бартер):',
+      '',
+      '— Цифровая T.CARD 2.0 + Telegram Mini App с предзаказом к столу без очереди в Пт–Сб (готово за 48–72 ч)',
+      '— Загрузка будних дней (ЧТ / СР / ВС) камерными ивентами со 100% кассой бара вам',
+      '— Вертикальные видео-афиши + добор отзывов на 2ГИС (с 4.6 к 4.9+)',
+      '',
+      'Внутри интерактивный расчёт и готовый пилот на 30 дней без бюджета (' + meta.name + '):',
+      hubUrl,
+      '',
+      'Будем рады коротко обсудить запуск на этой неделе!'
+    ].join('\n');
+
+    navigator.clipboard.writeText(msg).then(() => {
+      const toast = document.getElementById('copyToast');
+      toast.textContent = 'Сопроводительное письмо с ссылкой на хаб скопировано — можно отправлять в @t0chka_t0chka или WhatsApp!';
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    });
+  }
+
+  // Competitor table filtering
+  let currentCat = 'all';
+  let currentQuery = '';
+  document.querySelectorAll('#compFilters .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#compFilters .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.getAttribute('data-cat');
+      filterCompetitors();
+    });
+  });
+  document.getElementById('compSearch').addEventListener('input', e => {
+    currentQuery = e.target.value.trim().toLowerCase();
+    filterCompetitors();
+  });
+  function filterCompetitors() {
+    document.querySelectorAll('#compTable tbody tr').forEach(row => {
+      const cats = row.getAttribute('data-cat') || '';
+      const text = row.textContent.toLowerCase();
+      const catOk = currentCat === 'all' || cats.includes(currentCat);
+      const qOk = !currentQuery || text.includes(currentQuery);
+      row.style.display = (catOk && qOk) ? '' : 'none';
+    });
+  }
+
+  // TMA Tabs & Interactive Demo
+  function switchTmaTab(name, btn) {
+    document.querySelectorAll('.tma-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tma-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tma-' + name).classList.add('active');
+    document.getElementById('tmaFeedback').style.display = 'none';
+  }
+  function showTmaFeedback(msg) {
+    const el = document.getElementById('tmaFeedback');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  recalcAgreement();
+</script>
+</body>
+</html>
