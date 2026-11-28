@@ -779,6 +779,74 @@
       display: none;
     }
 
+    /* Deep Timeline & Resource Budget Section */
+    .plan-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .plan-pane { display: none; }
+    .plan-pane.active { display: block; }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .schedule-grid > * { min-width: 0; }
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slot-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      align-items: start;
+    }
+    .slot-time {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--campari);
+      padding-top: 2px;
+    }
+    .cost-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .cost-tier-grid > * { min-width: 0; }
+    .tier-btn {
+      text-align: left;
+      background: var(--limestone);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: var(--parchment);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .tier-btn:hover { border-color: var(--parchment); }
+    .tier-btn.active {
+      border-color: var(--absinthe);
+      background: rgba(126, 224, 129, 0.08);
+    }
+    .tier-sum {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--absinthe);
+      margin: 6px 0 4px;
+    }
+
     footer {
       margin-top: 56px;
       padding-top: 24px;
@@ -792,7 +860,7 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid, .split-2, .offers-grid, .tma-layout, .builder-grid, .exchange-cols {
+      .hero-grid, .split-2, .offers-grid, .tma-layout, .builder-grid, .exchange-cols, .schedule-grid, .cost-tier-grid {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
@@ -800,7 +868,7 @@
     @media (max-width: 560px) {
       .wrap { padding: 0 14px; }
       .hero-copy, .matrix-card, .panel, .offer-card, .agreement-sheet, .phone-frame { padding: 16px; }
-      .hero-facts, .metrics-grid, .field-row { grid-template-columns: 1fr; }
+      .hero-facts, .metrics-grid, .field-row, .slot-row { grid-template-columns: 1fr; }
       .day-row { grid-template-columns: 34px 1fr; gap: 6px 8px; }
       .day-pill { grid-column: 2; justify-self: start; }
       .matrix-head, .offer-top { flex-wrap: wrap; }
@@ -835,6 +903,7 @@
       <a class="nav-link" href="#audit">История и аудит</a>
       <a class="nav-link" href="#competitors">Конкуренты</a>
       <a class="nav-link" href="#offers">Бартерные модели</a>
+      <a class="nav-link" href="#deep-plan">Таймлайн Б и Г</a>
       <a class="nav-link" href="#tma-demo">Демо T.CARD 2.0</a>
       <a class="nav-link" href="#agreement">Оффер и соглашение</a>
     </nav>
@@ -1265,6 +1334,187 @@
           <button class="btn btn-green" onclick="selectModel('D')">Выбрать Пилот 360°</button>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3.5: DETAILED TIMELINE & INVESTMENT BREAKDOWN (MODELS B & G) -->
+  <section id="deep-plan">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Модель Б и Модель Г: график по дням и смета вложений</h2>
+        <p class="sec-lead">Детальная разбивка по часам, неделям и реальному бюджету, который берёт на себя команда организатора (Global Team Partners), чтобы для бара вход оставался 0 ₽.</p>
+      </div>
+      <span class="sec-tag">Тайминг 30 дней · Бюджет GTP</span>
+    </div>
+
+    <div class="plan-tabs no-print" id="planTabs">
+      <button class="pill-btn active" onclick="switchPlanTab('b', this)">Модель Б · Цикл и тайминг буднего ивента</button>
+      <button class="pill-btn" onclick="switchPlanTab('g', this)">Модель Г · Дорожная карта 30 дней 360°</button>
+      <button class="pill-btn" onclick="switchPlanTab('budget', this)">Сколько вкладываем мы (3 сценария вложений)</button>
+    </div>
+
+    <!-- PANE 1: MODEL B TIMELINE -->
+    <div class="plan-pane active" id="plan-b">
+      <div class="schedule-grid">
+        <div class="panel">
+          <h3>Подготовка 1 буднего вечера (7-дневный цикл)</h3>
+          <div class="slot-list">
+            <div class="slot-row">
+              <div class="slot-time">День −7 (2 ч)</div>
+              <div><strong>Согласование слота и формата:</strong> выбираем ЧТ, СР или ВС, утверждаем тему (<em>Business &amp; Tech Afterhours</em> / <em>Digital Art &amp; Vinyl</em>), бартерный стол и условия входа.</div>
+            </div>
+            <div class="slot-row">
+              <div class="slot-time">Дни −6…−5 (2–3 ч)</div>
+              <div><strong>Упаковка и форма записи:</strong> делаем 2–3 афиши + короткий анонс-рилс, поднимаем регистрацию в Telegram Mini App, готовим макет QR-тейбл-тентов.</div>
+            </div>
+            <div class="slot-row">
+              <div class="slot-time">Дни −4…−1 (2–3 ч)</div>
+              <div><strong>Набор 55–70 регистраций:</strong> приглашения по комьюнити КМВ, партнёрским чатам и в <code>@t0chka_t0chka</code>; за 24 часа подтверждаем 35–45 реальных гостей (доходимость ~60–65%).</div>
+            </div>
+            <div class="slot-row">
+              <div class="slot-time">День +1 (1 ч)</div>
+              <div><strong>Закрытие цикла:</strong> отправляем гостям благодарность с ссылкой на отзыв в 2ГИС, публикуем 3–5 нарезок, сверяем кассу бара.</div>
+            </div>
+          </div>
+          <div class="audit-box strength" style="margin-top:14px;">
+            <h4>Трудозатраты на серию (3 вечера в месяц)</h4>
+            <p>Для команды «Точки» — <strong>~1–1.5 часа в месяц</strong> (открыть зал и работать по кассе). Для организатора — <strong>~6–10 ч</strong> на первый вечер и <strong>~4–6 ч</strong> на каждый следующий (~15–20 ч/мес).</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Поминутный сценарий вечера на площадке (18:30–00:30)</h3>
+          <div class="slot-list">
+            <div class="slot-row">
+              <div class="slot-time">18:30–19:00</div>
+              <div><strong>Чек-ин до открытия:</strong> тест звука/проектора, раскладка настолок и QR-подставок, вводный 5-минутный бриф для бармена по приветственным позициям.</div>
+            </div>
+            <div class="slot-row">
+              <div class="slot-time">19:00–19:40</div>
+              <div><strong>Сбор гостей и первый чек:</strong> лёгкий ambient/deep house, welcome-коктейль, заказы по кухне (бургеры, креветки темпура, закуски) пока публика знакомится.</div>
+            </div>
+            <div class="slot-row">
+              <div class="slot-time">19:40–21:00</div>
+              <div><strong>Ядро программы (60–80 мин):</strong> 2 коротких динамичных разбора/арт-перформанса или модерация знакомств. Формат лёгкий — гости не сидят «как на лекции», а свободно подходят к стойке.</div>
+            </div>
+            <div class="slot-row">
+              <div class="slot-time">21:00–00:30</div>
+              <div><strong>Сет, настолки и второй круг заказов:</strong> живой или фоновый электронный сет, нетворкинг за столами и в VIP-зоне, снятие коротких видео для будущих анонсов.</div>
+            </div>
+          </div>
+          <div class="audit-box gap" style="margin-top:14px;">
+            <h4>Финансовая граница для бара</h4>
+            <p>Выручка бара и кухни на <strong>100% остаётся в кассе «Точки»</strong>. При 35 гостях и среднем чеке 1 400 ₽ один будний вечер даёт ~49 000 ₽ оборота в день, когда раньше зал был закрыт.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 2: MODEL G 30-DAY ROADMAP -->
+    <div class="plan-pane" id="plan-g">
+      <div class="schedule-grid">
+        <div class="panel">
+          <h3>Дни 1–14 · Запуск инфраструктуры и первый тест</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">Дни 1–3 · ~10–14 ч работы GTP / 45 мин от бара</div>
+              <div class="tl-title">Спринт-сборка «ТОЧКА Hub» + T.CARD 2.0</div>
+              <div class="tl-desc">Созвон на 30–45 мин: получаем актуальное меню, цены и 15 фото блюд/коктейлей. Разворачиваем Telegram Mini App (цифровая T.CARD 2.0, бронь столов и VIP, предзаказ к столу без очереди, AI-хостес 24/7) и отдаём макет QR-подставок.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">Дни 4–7 · ~6–8 ч работы GTP</div>
+              <div class="tl-title">Гео-упаковка 2ГИС/Яндекс + первые 4–6 роликов</div>
+              <div class="tl-desc">Обновляем карточки на картах под туристические запросы КМВ, подключаем QR-механику добора отзывов в 2ГИС, монтируем первую серию видео-афиш и открываем регистрацию на 1-й будний ивент.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">Неделя 2 (Дни 8–14) · ~8–10 ч работы GTP</div>
+              <div class="tl-title">Пиковый тест Пт–Сб + 1-й будний вечер (ЧТ/ВС)</div>
+              <div class="tl-desc">Проверяем предзаказ к столу в пиковую ночь выходных, выдаём первые электронные T.CARD, проводим 1-й будний вечер и отгружаем ещё 4–5 вертикальных видео по живым кадрам.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Дни 15–30 · Масштабирование и фиксация результата</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">Неделя 3 (Дни 15–21) · ~6–8 ч работы GTP</div>
+              <div class="tl-title">Возврат базы Telegram + 2-й будний вечер</div>
+              <div class="tl-desc">Настраиваем триггерный дожим собранных гостей T.CARD на следующие выходные и автоматический запрос отзывов в 2ГИС. Проводим 2-й будний вечер + выпускаем ещё 4–5 роликов.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">Неделя 4 (Дни 22–28) · ~5–6 ч работы GTP</div>
+              <div class="tl-title">3-й будний вечер + закрытие пакета контента</div>
+              <div class="tl-desc">Закрываем план 15–20 Reels/афиш за месяц, закрепляем перехват туристов 25–34 лет с Машука и проспекта Кирова.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">Дни 29–30 · Итоговая сверка (30 мин)</div>
+              <div class="tl-title">Отчёт по факту и пролонгация</div>
+              <div class="tl-desc">Смотрим твёрдые метрики за 30 дней: размер оцифрованной базы T.CARD, число броней и предзаказов, кассу будних вечеров и рост оценки в 2ГИС. Выбираем дальнейший формат (вечный бартер / revenue-share на 2–3 месяц).</div>
+            </div>
+          </div>
+          <div class="audit-box strength" style="margin-top:14px;">
+            <h4>Суммарная нагрузка по времени за 30 дней</h4>
+            <p><strong>От команды бара «Точка»:</strong> ~3–5 часов за весь месяц. <strong>От команды GTP:</strong> ~35–46 часов в 1-й месяц запуска и ~18–25 ч/мес со 2-го месяца на автопилоте.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3: OUR INVESTMENT SCENARIOS -->
+    <div class="plan-pane" id="plan-budget">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div style="font-size:0.9rem; color:#D7CFC2;">Выберите масштаб вложений со стороны организатора (Global Team Partners / ваши ресурсы):</div>
+        <select class="inp" id="selScopeBudget" style="width:auto; min-width:240px;" onchange="renderOrgBudget()">
+          <option value="G" selected>Модель Г · Полный Пилот 30 дней 360°</option>
+          <option value="B">Модель Б · Только будние ивенты (3 веч./мес)</option>
+        </select>
+      </div>
+
+      <div class="cost-tier-grid" id="tierButtons">
+        <button class="tier-btn active" onclick="selectOrgTier('lean', this)">
+          <div style="font-size:0.78rem; color:var(--ash); font-weight:700;">СЦЕНАРИЙ 1 · СВОИ РЕСУРСЫ + AI</div>
+          <div class="tier-sum" id="sumTierLean">1 500 – 5 000 ₽</div>
+          <div style="font-size:0.82rem; color:#D7CFC2;">Стек Open V3, AI-монтаж и органика своими руками + минимум полиграфии</div>
+        </button>
+        <button class="tier-btn" onclick="selectOrgTier('opt', this)">
+          <div style="font-size:0.78rem; color:var(--ash); font-weight:700;">СЦЕНАРИЙ 2 · ОПТИМУМ КМВ</div>
+          <div class="tier-sum" id="sumTierOpt" style="color:var(--amber);">14 000 – 27 000 ₽</div>
+          <div style="font-size:0.82rem; color:#D7CFC2;">Свой IT-стек + точечные посевы КМВ, будний DJ/фото и аутсорс нарезки</div>
+        </button>
+        <button class="tier-btn" onclick="selectOrgTier('pro', this)">
+          <div style="font-size:0.78rem; color:var(--ash); font-weight:700;">СЦЕНАРИЙ 3 · МАКСИМУМ + ПРОДАКШЕН</div>
+          <div class="tier-sum" id="sumTierPro" style="color:var(--parchment);">47 000 – 65 000 ₽</div>
+          <div style="font-size:0.82rem; color:#D7CFC2;">Выездной мобилограф, платный TG Ads на туристов КМВ и привозной хедлайнер</div>
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="min-width:190px;">Статья вложений организатора</th>
+              <th style="min-width:130px;">Деньги (GTP)</th>
+              <th style="min-width:120px;">Время команды</th>
+              <th style="min-width:260px;">За счёт чего оптимизируется / закрывается</th>
+            </tr>
+          </thead>
+          <tbody id="orgBudgetBody">
+            <!-- Заполняется JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-2" style="margin-top:16px;">
+        <div class="audit-box strength">
+          <h4 id="orgTotalHeading">Итого вложений со стороны организатора: 1 500 – 5 000 ₽ и ~35–42 ч</h4>
+          <p id="orgTotalDesc">Для бара «Точка» на всех этапах счёт = 0 ₽. Вся техническая база уже развёрнута на готовых шаблонах Global Team Partners, поэтому реальный денежный порог входа для вас минимален.</p>
+        </div>
+        <div class="audit-box gap" style="border-left-color:var(--absinthe);">
+          <h4>Как организатор возвращает и окупает эти вложения</h4>
+          <p id="orgPaybackDesc">1) Бартерный депозит 20 000 ₽/мес + 2 VIP-стола + 10 проходок для встреч с клиентами КМВ; 2) При платном входе 400–500 ₽ на будние вечера (50/50 или покрытие промо) прямые расходы 5–25 тыс. ₽ закрываются билетами уже с 1–2 вечеров; 3) Главный рычаг: 1 B2B-клиент с нетворкинга в баре или на кейсе «Точки» (чек 85–290 тыс. ₽) окупает весь пилот кратно.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1716,7 +1966,113 @@
     el.style.display = 'block';
   }
 
+  // Deep Plan Tabs & Organizer Investment Scenarios
+  let currentOrgTier = 'lean';
+  const ORG_BUDGET_DATA = {
+    G: {
+      sums: { lean: '1 500 – 5 000 ₽', opt: '14 000 – 27 000 ₽', pro: '47 000 – 65 000 ₽' },
+      lean: {
+        summary: 'Итого вложений организатора (Модель Г · Минимум): 1 500 – 5 000 ₽ и ~35–42 ч за 30 дней',
+        desc: 'Основная часть — время команды на сборку Mini App (на базе готового Open V3), ИИ-монтаж 15 роликов и организацию 3 вечеров. Деньгами оплачиваются только печать QR-тейбл-тентов и точечный тест посева.',
+        rows: [
+          ['1. TMA «ТОЧКА Hub» + T.CARD 2.0 + AI-хостес', '0 ₽', '10–12 ч', 'Готовая архитектура Open V3 / GitHub Pages + существующий бот/LLM-стек'],
+          ['2. Контент-завод (15–20 Reels и видео-афиш)', '0 ₽', '10–12 ч', 'Сборка в CapCut / AI-инструментах (Veo/Kling/шаблоны) из исходников бара'],
+          ['3. Трафик, Гео-SEO 2ГИС и посевы КМВ', '0 – 2 000 ₽', '5–6 ч', 'Органика, свои локальные чаты КМВ, @t0chka_t0chka, QR-механика отзывов'],
+          ['4. Будние вечера (3 ивента + QR-подставки)', '1 500 – 3 000 ₽', '10–12 ч', 'Печать 15–20 QR-тейбл-тентов; спикеры/DJ за бартер и нетворкинг']
+        ]
+      },
+      opt: {
+        summary: 'Итого вложений организатора (Модель Г · Оптимум КМВ): 14 000 – 27 000 ₽ и ~25–35 ч за 30 дней',
+        desc: 'Добавляем бюджет на локальные посевы КМВ, символическую оплату буднего DJ/фото и частичный аутсорс монтажа — это экономит ~10 ч личного времени и гарантирует 35–45 гостей в будни.',
+        rows: [
+          ['1. TMA «ТОЧКА Hub» + T.CARD 2.0 + AI-хостес', '0 – 2 000 ₽', '8–10 ч', 'VPS/доля хостинга + API-токены под ночные ответы AI-хостес'],
+          ['2. Контент-завод (15–20 Reels/афиш)', '3 000 – 5 000 ₽', '4–5 ч', 'Нарезка 15 роликов на потоке с удалённым монтажёром по нашему ТЗ'],
+          ['3. Посевы в пабликах КМВ и таргет на 25–34 г.', '5 000 – 10 000 ₽', '4–5 ч', 'Прямые анонсы в афишах Пятигорска/КМВ + тест таргета на туристов'],
+          ['4. Будние ивенты (3 вечера: DJ/фото + полиграфия)', '6 000 – 10 000 ₽', '9–15 ч', 'Фикс-доплата буднему DJ/фотографу (~2–3 тыс./вечер) + печать QR-материалов']
+        ]
+      },
+      pro: {
+        summary: 'Итого вложений организатора (Модель Г · Максимум): 47 000 – 65 000 ₽ и ~15–20 ч контроля',
+        desc: 'Делегируем выездные съёмки и основной объём трафика на TG Ads и промоутинг, оставляя себе роль продюсера и закрытие B2B-партнёрств.',
+        rows: [
+          ['1. Инфраструктура, домен и выделенный бот-сервер', '5 000 ₽', '4–5 ч', 'Выделенный сервер, резервирование, аналитика CRM/UTM'],
+          ['2. Продакшен: 2 выезда мобилографа + 20 Reels', '12 000 – 15 000 ₽', '3–4 ч', 'Живая съёмка коктейлей, кухни и пиковых пятниц в баре + монтаж'],
+          ['3. Telegram Ads и таргет на гостей курортов КМВ', '15 000 – 25 000 ₽', '4–5 ч', 'Массовый перехват туристов Пятигорска/Кисловодска/Ессентуков 25–34 лет'],
+          ['4. Программа будней (3 ивента с гостем/ведущим)', '15 000 – 20 000 ₽', '4–6 ч', 'Приглашённый артист/ведущий, фотоотчёт, печать афиш и бейджей']
+        ]
+      }
+    },
+    B: {
+      sums: { lean: '0 – 4 500 ₽', opt: '12 000 – 22 000 ₽', pro: '28 000 – 40 000 ₽' },
+      lean: {
+        summary: 'Итого вложений организатора (Модель Б · Минимум): 0 – 4 500 ₽ и ~12–20 ч за 3 вечера в мес',
+        desc: 'Только формат ивентов без разработки TMA. Бюджет сводится к нулю или печати QR/бейджей, если музыка/спикеры идут за нетворкинг и бартерный стол бара.',
+        rows: [
+          ['1. Лендинг/форма регистрации (TMA/бот)', '0 ₽', '2–3 ч', 'Быстрая форма записи на базе готового шаблона'],
+          ['2. Афиши и анонс в чатах КМВ', '0 – 1 500 ₽', '4–5 ч', 'Свои каналы, репосты @t0chka_t0chka, личные инвайты'],
+          ['3. Проведение 3 вечеров (ЧТ/ВС) на площадке', '0 – 3 000 ₽', '6–12 ч', 'Ведущий — сам организатор; фоновый сет или локальный DJ за бартер/вход']
+        ]
+      },
+      opt: {
+        summary: 'Итого вложений организатора (Модель Б · Оптимум): 12 000 – 22 000 ₽ и ~12–16 ч за 3 вечера',
+        desc: 'Оптимальный формат для стабильной явки 35–45 гостей: небольшой бюджет на посевы в КМВ и гонорар буднего DJ/фотографа (полностью отбивается при входе 400–500 ₽).',
+        rows: [
+          ['1. Афиши, рилс-тизеры и форма записи', '2 000 – 3 000 ₽', '3–4 ч', 'Шаблоны афиш и короткие нарезки к каждому из 3 вечеров'],
+          ['2. Посевы и локальный трафик Пятигорска', '4 000 – 8 000 ₽', '3–4 ч', 'По ~1 500–2 500 ₽ промо на каждый будний вечер'],
+          ['3. Музыка, фотограф и QR-материалы (3 вечера)', '6 000 – 11 000 ₽', '6–8 ч', '2–3 тыс. ₽/вечер буднему DJ или фотографу + печать списка/бейджей']
+        ]
+      },
+      pro: {
+        summary: 'Итого вложений организатора (Модель Б · Максимум): 28 000 – 40 000 ₽ и ~10–12 ч за 3 вечера',
+        desc: 'Подходит для платных тематических вечеров (вход 500–800 ₽ с welcome-дринком по бартеру): билетная касса при 40 гостях покрывает расходы в первый же месяц.',
+        rows: [
+          ['1. Продакшен тизеров и оформление регистрации', '5 000 – 7 000 ₽', '2–3 ч', 'Тизер-рилсы + билетная воронка в Telegram'],
+          ['2. Таргет + TG Ads по КМВ', '10 000 – 15 000 ₽', '3–4 ч', 'Охват платежеспособных туристов и жителей Пятигорска'],
+          ['3. Хедлайнер/ведущий + репортаж (3 вечера)', '13 000 – 18 000 ₽', '5 ч', 'Профессиональный ведущий, фото/видеоотчёт для масштабирования серии']
+        ]
+      }
+    }
+  };
+
+  function switchPlanTab(name, btn) {
+    document.querySelectorAll('#planTabs .pill-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.plan-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('plan-' + name).classList.add('active');
+    if (name === 'budget') renderOrgBudget();
+  }
+
+  function selectOrgTier(tier, btn) {
+    currentOrgTier = tier;
+    document.querySelectorAll('#tierButtons .tier-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderOrgBudget();
+  }
+
+  function renderOrgBudget() {
+    const scope = document.getElementById('selScopeBudget').value;
+    const scopeData = ORG_BUDGET_DATA[scope];
+    document.getElementById('sumTierLean').textContent = scopeData.sums.lean;
+    document.getElementById('sumTierOpt').textContent = scopeData.sums.opt;
+    document.getElementById('sumTierPro').textContent = scopeData.sums.pro;
+
+    const tierData = scopeData[currentOrgTier];
+    const tbody = document.getElementById('orgBudgetBody');
+    tbody.innerHTML = tierData.rows.map(r => `
+      <tr>
+        <td><strong>${r[0]}</strong></td>
+        <td><span class="badge b-ok">${r[1]}</span></td>
+        <td>${r[2]}</td>
+        <td style="color:#D7CFC2;">${r[3]}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('orgTotalHeading').textContent = tierData.summary;
+    document.getElementById('orgTotalDesc').textContent = tierData.desc;
+  }
+
   recalcAgreement();
+  renderOrgBudget();
 </script>
 </body>
 </html>
